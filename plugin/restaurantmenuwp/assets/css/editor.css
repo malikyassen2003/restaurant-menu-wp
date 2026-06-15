@@ -1,0 +1,12 @@
+/*
+ * RestaurantMenuWP — Editor Styles
+ * Minor overrides for the Gutenberg block editor preview.
+ */
+
+.rmwp-block-editor-wrap {
+  min-height: 60px;
+}
+
+.rmwp-block-editor-wrap .components-placeholder {
+  border-radius: 12px;
+}

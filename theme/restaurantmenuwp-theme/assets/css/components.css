@@ -1,0 +1,230 @@
+/* ---------------------------------------------------------------
+   RestaurantMenuWP — Component Styles
+   Header · Nav · Footer · Hamburger
+--------------------------------------------------------------- */
+
+/* ── Header ─────────────────────────────────────────────────── */
+.rmwp-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--rmwp-border);
+  transition: background .3s ease;
+}
+
+.rmwp-header--scrolled {
+  background: rgba(10, 10, 15, 0.97);
+}
+
+.rmwp-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  gap: 2rem;
+}
+
+/* Brand */
+.rmwp-header__site-name {
+  font-family: var(--rmwp-font-display);
+  font-size: 1.25rem;
+  font-weight: 900;
+  background: var(--rmwp-gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  white-space: nowrap;
+}
+
+.rmwp-header__brand .custom-logo-link img {
+  height: 44px;
+  width: auto;
+}
+
+/* ── Primary Nav ─────────────────────────────────────────────── */
+.rmwp-nav {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.rmwp-nav__list {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+}
+
+.rmwp-nav__list li a {
+  display: block;
+  padding: .5rem .9rem;
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--rmwp-text-muted);
+  border-radius: var(--rmwp-radius-sm);
+  transition: color .18s, background .18s;
+}
+
+.rmwp-nav__list li a:hover,
+.rmwp-nav__list li.current-menu-item > a,
+.rmwp-nav__list li.current_page_item > a {
+  color: var(--rmwp-text);
+  background: rgba(255,255,255,.05);
+}
+
+/* Highlight "Book a Table" or last nav item as CTA */
+.rmwp-nav__list li:last-child > a {
+  background: var(--rmwp-gradient-a);
+  color: #fff !important;
+  padding: .5rem 1.1rem;
+  border-radius: 20px;
+}
+
+/* Sub-menus */
+.rmwp-nav__list .sub-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 180px;
+  background: var(--rmwp-bg-card);
+  border: 1px solid var(--rmwp-border);
+  border-radius: var(--rmwp-radius-sm);
+  padding: .5rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity .2s, transform .2s;
+}
+
+.rmwp-nav__list li:hover > .sub-menu,
+.rmwp-nav__list li:focus-within > .sub-menu {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.rmwp-nav__list li {
+  position: relative;
+}
+
+/* ── Hamburger ───────────────────────────────────────────────── */
+.rmwp-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 38px;
+  height: 38px;
+  background: none;
+  border: 1px solid var(--rmwp-border);
+  border-radius: var(--rmwp-radius-sm);
+  padding: 6px;
+}
+
+.rmwp-hamburger__bar {
+  display: block;
+  height: 1.5px;
+  background: var(--rmwp-text);
+  border-radius: 2px;
+  transition: transform .25s, opacity .25s;
+}
+
+.rmwp-hamburger[aria-expanded="true"] .rmwp-hamburger__bar:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+.rmwp-hamburger[aria-expanded="true"] .rmwp-hamburger__bar:nth-child(2) {
+  opacity: 0;
+}
+.rmwp-hamburger[aria-expanded="true"] .rmwp-hamburger__bar:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* ── Footer ──────────────────────────────────────────────────── */
+.rmwp-footer {
+  border-top: 1px solid var(--rmwp-border);
+  padding-block: 3rem 2rem;
+  margin-top: 6rem;
+}
+
+.rmwp-footer__inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: start;
+}
+
+.rmwp-footer__name {
+  font-family: var(--rmwp-font-display);
+  font-size: 1.1rem;
+  font-weight: 900;
+  background: var(--rmwp-gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.rmwp-footer__tagline {
+  font-size: .8rem;
+  color: var(--rmwp-text-light);
+  margin-top: .25rem;
+}
+
+.rmwp-footer__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+}
+
+.rmwp-footer__list a {
+  font-size: .8rem;
+  color: var(--rmwp-text-muted);
+  transition: color .18s;
+}
+.rmwp-footer__list a:hover { color: var(--rmwp-text); }
+
+.rmwp-footer__copy {
+  grid-column: 1 / -1;
+  font-size: .75rem;
+  color: var(--rmwp-text-light);
+  border-top: 1px solid var(--rmwp-border);
+  padding-top: 1.5rem;
+  margin-top: .5rem;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .rmwp-hamburger { display: flex; }
+
+  .rmwp-nav {
+    position: fixed;
+    top: 68px; left: 0; right: 0; bottom: 0;
+    background: var(--rmwp-bg);
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 2rem;
+    transform: translateX(100%);
+    transition: transform .3s ease;
+    border-top: 1px solid var(--rmwp-border);
+    overflow-y: auto;
+  }
+
+  .rmwp-nav.is-open { transform: translateX(0); }
+
+  .rmwp-nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .25rem;
+    width: 100%;
+  }
+
+  .rmwp-nav__list li a {
+    font-size: 1rem;
+    padding: .75rem 1rem;
+  }
+
+  .rmwp-footer__inner {
+    grid-template-columns: 1fr;
+  }
+}

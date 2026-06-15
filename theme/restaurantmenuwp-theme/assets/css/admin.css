@@ -1,0 +1,53 @@
+/* ---------------------------------------------------------------
+   RestaurantMenuWP — Admin Styles
+   Meta box UI for dish details
+--------------------------------------------------------------- */
+
+#rmwp_dish_details {
+  border-top: 3px solid #8E29FF;
+}
+
+#rmwp_dish_details .inside {
+  padding: 0;
+}
+
+.rmwp-meta-fields {
+  padding: 4px 12px 8px;
+}
+
+.rmwp-meta-fields p {
+  margin: 10px 0;
+}
+
+.rmwp-meta-fields label strong {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: #555;
+  margin-bottom: 4px;
+}
+
+.rmwp-meta-fields input[type="text"],
+.rmwp-meta-fields input[type="number"] {
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  padding: 6px 8px;
+  font-size: 13px;
+  width: 100%;
+  transition: border-color .15s;
+}
+
+.rmwp-meta-fields input:focus {
+  border-color: #8E29FF;
+  box-shadow: 0 0 0 2px rgba(142, 41, 255, 0.15);
+  outline: none;
+}
+
+.rmwp-meta-fields input[type="checkbox"] {
+  accent-color: #8E29FF;
+  width: 15px;
+  height: 15px;
+  margin-right: 6px;
+  vertical-align: middle;
+}

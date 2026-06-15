@@ -1,0 +1,291 @@
+/*
+ * RestaurantMenuWP — Frontend Styles
+ * Supports grid, list, and compact layouts.
+ * CSS custom properties drive per-block theming.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --rmwp-violet:      #8E29FF;
+  --rmwp-magenta:     #F929FF;
+  --rmwp-blue:        #292FFF;
+  --rmwp-accent:      #8E29FF; /* overridden per-block via inline style */
+  --rmwp-radius:      14px;
+  --rmwp-radius-sm:   8px;
+  --rmwp-cols:        2;
+  --rmwp-gap:         1.5rem;
+  --rmwp-item-bg:     #ffffff;
+  --rmwp-item-border: rgba(0,0,0,0.08);
+  --rmwp-text:        #111111;
+  --rmwp-text-muted:  #6b6b6b;
+  --rmwp-text-light:  #999999;
+}
+
+/* ---------------------------------------------------------------
+   Wrapper
+--------------------------------------------------------------- */
+.rmwp-menu {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--rmwp-text);
+  width: 100%;
+}
+
+.rmwp-menu__title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 900;
+  margin: 0 0 1.75rem;
+  background: linear-gradient(90deg, var(--rmwp-accent), var(--rmwp-magenta));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+}
+
+.rmwp-menu__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------------------------------------------------------------
+   Grid layout
+--------------------------------------------------------------- */
+.rmwp-layout-grid .rmwp-menu__list {
+  display: grid;
+  grid-template-columns: repeat(var(--rmwp-cols), minmax(0, 1fr));
+  gap: var(--rmwp-gap);
+}
+
+/* ---------------------------------------------------------------
+   List layout
+--------------------------------------------------------------- */
+.rmwp-layout-list .rmwp-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  border: 1px solid var(--rmwp-item-border);
+  border-radius: var(--rmwp-radius);
+  overflow: hidden;
+}
+
+.rmwp-layout-list .rmwp-item {
+  border-radius: 0 !important;
+  border: none !important;
+  border-bottom: 1px solid var(--rmwp-item-border) !important;
+}
+
+.rmwp-layout-list .rmwp-item:last-child {
+  border-bottom: none !important;
+}
+
+/* ---------------------------------------------------------------
+   Compact layout (dense, text-only rows)
+--------------------------------------------------------------- */
+.rmwp-layout-compact .rmwp-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.rmwp-layout-compact .rmwp-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px dotted var(--rmwp-item-border);
+  background: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+.rmwp-layout-compact .rmwp-item__image { display: none; }
+.rmwp-layout-compact .rmwp-item__desc  { display: none; }
+
+.rmwp-layout-compact .rmwp-item__header {
+  flex: 1;
+  align-items: baseline;
+}
+
+/* ---------------------------------------------------------------
+   Item card (shared grid/list)
+--------------------------------------------------------------- */
+.rmwp-item {
+  background: var(--rmwp-item-bg);
+  border: 1px solid var(--rmwp-item-border);
+  border-radius: var(--rmwp-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  position: relative;
+}
+
+.rmwp-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+}
+
+.rmwp-item--featured {
+  border-color: var(--rmwp-accent);
+  box-shadow: 0 0 0 2px var(--rmwp-accent);
+}
+
+.rmwp-item--featured::before {
+  content: '';
+  display: block;
+  height: 3px;
+  background: linear-gradient(90deg, var(--rmwp-accent), var(--rmwp-magenta));
+}
+
+/* ---------------------------------------------------------------
+   Image
+--------------------------------------------------------------- */
+.rmwp-item__image {
+  width: 100%;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.rmwp-item__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.rmwp-item:hover .rmwp-item__image img {
+  transform: scale(1.04);
+}
+
+/* ---------------------------------------------------------------
+   Body
+--------------------------------------------------------------- */
+.rmwp-item__body {
+  padding: 1rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.rmwp-item__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.rmwp-item__name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.3;
+  color: var(--rmwp-text);
+  flex: 1;
+}
+
+.rmwp-item__price {
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+  background: linear-gradient(135deg, var(--rmwp-accent), var(--rmwp-magenta));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ---------------------------------------------------------------
+   Badge
+--------------------------------------------------------------- */
+.rmwp-item__badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--rmwp-accent), var(--rmwp-magenta));
+  color: #fff;
+  align-self: flex-start;
+}
+
+/* ---------------------------------------------------------------
+   Description
+--------------------------------------------------------------- */
+.rmwp-item__desc {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--rmwp-text-muted);
+  margin: 0;
+  font-weight: 300;
+}
+
+/* ---------------------------------------------------------------
+   Calories & Allergens
+--------------------------------------------------------------- */
+.rmwp-item__calories {
+  font-size: 0.75rem;
+  color: var(--rmwp-text-light);
+  font-weight: 400;
+}
+
+.rmwp-item__allergens {
+  font-size: 0.75rem;
+  color: var(--rmwp-text-light);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.rmwp-item__allergens strong {
+  color: var(--rmwp-text-muted);
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------------
+   Empty state
+--------------------------------------------------------------- */
+.rmwp-empty {
+  text-align: center;
+  color: var(--rmwp-text-muted);
+  padding: 3rem 1rem;
+  font-size: 0.9rem;
+}
+
+/* ---------------------------------------------------------------
+   Dark mode
+--------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --rmwp-item-bg:     #1a1a1a;
+    --rmwp-item-border: rgba(255,255,255,0.08);
+    --rmwp-text:        #f0f0f0;
+    --rmwp-text-muted:  #aaaaaa;
+    --rmwp-text-light:  #777777;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Responsive
+--------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .rmwp-layout-grid .rmwp-menu__list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .rmwp-item__body {
+    padding: 0.875rem 1rem 1rem;
+  }
+  .rmwp-item__name {
+    font-size: 0.95rem;
+  }
+}
